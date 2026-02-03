@@ -1,5 +1,6 @@
-import { formatFileSize } from "@/utils/formatFile";
+import { formatFileSize } from "@/utils/file.utils";
 
+// Шаблон для демонстрации информации о конвертированном файле
 export const renderFileInfo = ({ filename, size, index }) => {
   return `       
       <div class="file-item">

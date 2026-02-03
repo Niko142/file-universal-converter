@@ -1,3 +1,3 @@
-export { renderErrorMessage } from "./errorTemplates";
-export { renderFileInfo } from "./fileInfoTemplates";
-export { renderMultipleResult, renderSingleResult } from "./resultTemplates";
+export { renderErrorMessage } from "./ErrorMessage";
+export { renderFileInfo } from "./FileInfo";
+export { createConversionResults } from "./ConversionResult";

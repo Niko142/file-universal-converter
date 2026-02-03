@@ -1,4 +1,4 @@
-export const renderProgressBar = () => {
+export const createProgressBar = () => {
   return `
     <div class="progress">
       <div class="progress__text">Подготовка...</div>

@@ -1,27 +1,28 @@
-import { API_BASE_URL } from "@/api/config";
+import { API_BASE_URL } from "@/config/api";
 import {
   calculateEstimatedPercent,
   calculateExactPercent,
-} from "@/utils/calculate";
-import { getFilenameFromResponse } from "@/utils/headers";
+} from "@/utils/progress.utils";
+import { getFilenameFromResponse } from "@/utils/file.utils";
 
-// Обработчик расчета процентов для progress-бара
+// Обработчик расчета процента загрузки
 export const calculateProgress = (receivedLength, contentLength) => {
   return contentLength > 0
     ? calculateExactPercent(receivedLength, contentLength)
     : calculateEstimatedPercent(receivedLength);
 };
 
-// Обработчик для чтения бинарного ответа
-const readBinaryResponse = async (response, progressBar) => {
+// Чтение бинарного ответа с отслеживанием прогресса
+const readBinaryResponse = async (response, onProgress = null) => {
   const reader = response.body.getReader();
   const contentLength = +response.headers.get("Content-Length") || 0;
+
   let receivedLength = 0;
   const chunks = [];
 
   // Показываем начальный прогресс
-  if (progressBar) {
-    progressBar.fillProgress(0);
+  if (onProgress) {
+    onProgress(0);
   }
 
   while (true) {
@@ -31,26 +32,26 @@ const readBinaryResponse = async (response, progressBar) => {
     chunks.push(value);
     receivedLength += value.length;
 
-    if (progressBar) {
+    if (onProgress) {
       const percent = calculateProgress(receivedLength, contentLength);
-      progressBar.fillProgress(percent);
+      onProgress(percent);
     }
   }
 
   // Конечный процесс
-  if (progressBar) {
-    progressBar.fillProgress(100);
+  if (onProgress) {
+    onProgress(100);
   }
 
   return new Blob(chunks);
 };
 
-// Обработка бинарного ответа нескольких файлов
-const handleMultipleResponse = async (response, progressBar) => {
+// Обработка бинарного ответа с несколькими файлами
+const handleMultipleResponse = async (response, onProgress = null) => {
   const data = await response.json();
 
-  if (progressBar) {
-    progressBar.fillProgress(100);
+  if (onProgress) {
+    onProgress(100);
   }
 
   return {
@@ -60,8 +61,8 @@ const handleMultipleResponse = async (response, progressBar) => {
 };
 
 // Обработка бинарного ответа единичного файла
-const handleSingleFileResponse = async (response, progressBar) => {
-  const blob = await readBinaryResponse(response, progressBar);
+const handleSingleResponse = async (response, onProgress = null) => {
+  const blob = await readBinaryResponse(response, onProgress);
   const filename = getFilenameFromResponse(response) || "Converted-file";
 
   return {
@@ -72,7 +73,7 @@ const handleSingleFileResponse = async (response, progressBar) => {
 };
 
 // Обработчик для конвертации файлов
-export const convertFiles = async (formData, progressBar = null) => {
+export const convertFiles = async (formData, onProgress = null) => {
   try {
     const response = await fetch(`${API_BASE_URL}/convert`, {
       method: "POST",
@@ -88,8 +89,8 @@ export const convertFiles = async (formData, progressBar = null) => {
 
     // Если сервер вернул JSON, значит несколько файлов
     return contentType?.includes("application/json")
-      ? handleMultipleResponse(response, progressBar)
-      : handleSingleFileResponse(response, progressBar);
+      ? handleMultipleResponse(response, onProgress)
+      : handleSingleResponse(response, onProgress);
   } catch (err) {
     if (err.name === "TypeError" && err.message.startsWith("Failed to fetch")) {
       throw new Error("Не удалось подключиться к серверу. Попробуйте позже.");
@@ -109,11 +110,11 @@ export const downloadFile = async (fileId) => {
   return response.blob();
 };
 
-// Загрузка нескольких файлов в виде ZIP-архива
-export const downloadZip = async (filesId) => {
+// Загрузка нескольких файлов в ZIP-формате
+export const downloadZip = async (filesIds) => {
   const formData = new FormData();
 
-  filesId.forEach((id) => formData.append("file_ids", id));
+  filesIds.forEach((id) => formData.append("file_ids", id));
 
   const response = await fetch(`${API_BASE_URL}/download-zip`, {
     method: "POST",

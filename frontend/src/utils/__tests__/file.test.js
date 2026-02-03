@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { formatFileSize } from "../formatFile";
+import { formatFileSize } from "../file.utils";
 
 describe("Проверка преобразования размера файла", () => {
   test("Нулевое значение", () => {

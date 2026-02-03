@@ -4,6 +4,7 @@
  * @returns Временный URL
  */
 export const createObjectUrl = (blob) => window.URL.createObjectURL(blob);
+
 /**
  * Освобождает ранее используемый Blob-URL для освобождения памяти
  * @param {string} url - Blob-URL

@@ -1,35 +1,34 @@
-import { createIcons, RefreshCcw } from "lucide";
+import { updateIcons } from "./config/lucide.config";
 import { initProgressBar } from "./features/progress-bar";
 import { initResultHandler } from "./features/result-handler";
 import {
   initSelectHandler,
-  validateSelections,
+  validateConversionForm,
 } from "./features/select-handler";
 import { convertFiles } from "./services/conversion.service";
 
 import "./style.css";
 
 document.addEventListener("DOMContentLoaded", () => {
-  createIcons({
-    icons: {
-      RefreshCcw,
-    },
-    attrs: { width: 24, height: 24 },
-  });
+  // Инициализация иконок
+  updateIcons();
+
   const form = document.querySelector(".converter-form");
   const fileInput = document.querySelector('input[type="file"]');
   const conversionSelect = document.querySelector("#conversion-type");
   const categorySelect = document.querySelector("#category");
 
-  // Обработчик показа результатов
+  // Инициализация работы обработчика для демонстрации результатов
   const resultHandler = initResultHandler();
+
   // Инициализация логики работы select-компонентов
-  initSelectHandler({
+  const cleanupSelects = initSelectHandler({
     conversionSelector: conversionSelect,
     categorySelector: categorySelect,
     fileSelector: fileInput,
-    handler: resultHandler,
+    errorHandler: resultHandler,
   });
+
   // Инициализация логики и функционала индикатора загрузки
   const progressBar = initProgressBar();
 
@@ -37,39 +36,52 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     resultHandler.clear();
 
+    // Валидация формы
+    const isValid = validateConversionForm({
+      files: fileInput.files,
+      categoryValue: categorySelect.value,
+      conversionValue: conversionSelect.value,
+      onError: (message) => resultHandler.showError(message),
+    });
+
+    if (!isValid) return;
+
+    // Подготовка данных
     const formData = new FormData();
     const files = fileInput.files;
+
     for (let file of files) {
       formData.append("files", file);
     }
     formData.append("conversion_type", conversionSelect.value);
 
-    // Обработчик валидации
-    if (
-      !validateSelections({
-        files: files,
-        handler: resultHandler,
-        categorySelector: categorySelect,
-        conversionSelector: conversionSelect,
-      })
-    ) {
-      return;
-    }
-
     try {
-      progressBar.showProgress();
+      progressBar.show();
 
       // Конвертируем файлы
-      const result = await convertFiles(formData, progressBar);
+      const result = await convertFiles(formData, (percent) => {
+        progressBar.fill(percent);
+      });
 
       // Если все прошло успешно, то скрываем progress-bar и выводим результаты
-      await progressBar.hideProgress();
+      await progressBar.hide();
       resultHandler.showResult(result);
     } catch (err) {
-      await progressBar.hideProgress();
+      await progressBar.hide();
       resultHandler.showError(err.message);
     }
   };
 
   form.addEventListener("submit", handleFormSubmit);
+
+  // cleanup для submit-слушателя
+  const cleanupFormListener = () => {
+    form.removeEventListener("submit", handleFormSubmit);
+  };
+
+  window.addEventListener("beforeunload", () => {
+    cleanupSelects();
+    cleanupFormListener();
+    resultHandler.clear();
+  });
 });

@@ -1,4 +1,4 @@
-import { revokeObjectURL } from "./url";
+import { revokeObjectURL } from "./url.utils";
 
 // Очистка от предыдущих Blob-URL
 export function cleanupUrls(urls = [], lastUrl = null) {

@@ -1,7 +1,9 @@
-import { formatFileSize } from "@/utils/formatFile";
+import { formatFileSize } from "@/utils/file.utils";
 
-export const renderSingleResult = ({ filename, size }) => {
-  return `
+export const createConversionResults = () => {
+  // Шаблон результата конвертации одного файла
+  const singleResult = ({ filename, size }) => {
+    return `
       <div class="result-container">
         <h4 class="success-message">
           <i data-lucide="circle-check"></i>
@@ -17,12 +19,12 @@ export const renderSingleResult = ({ filename, size }) => {
             <i data-lucide="download"></i>
           </button>
         </div>
-      </>
+      </div>
     `;
-};
-
-export const renderMultipleResult = ({ filesList, filesLength }) => {
-  return `
+  };
+  // Шаблон результата конвертации множественных файлов
+  const multipleResult = ({ filesList, filesLength }) => {
+    return `
      <div class="result-container">
         <div class="success-message success-message--multiple">
             <p>Файлы успешно конвертированы!</p>
@@ -40,4 +42,10 @@ export const renderMultipleResult = ({ filesList, filesLength }) => {
         </div>
       </div>
     `;
+  };
+
+  return {
+    singleResult,
+    multipleResult,
+  };
 };

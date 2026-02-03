@@ -1,3 +1,4 @@
+// Шаблон для демонстрации ошибки
 export const renderErrorMessage = (message) => {
   return `
     <div class="error-message">

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { getFileExtensions, getUniqueExtensions } from "./fileUtils";
+import { getFileExtensions, getUniqueExtensions } from "../extensions.utils";
 
 // Имитируем попадаемый список файлов
 const singleFile = {
@@ -15,6 +15,7 @@ const sameExtensionFiles = [
   },
 ];
 
+//
 const differentExtensionFiles = [
   {
     name: "image.png",
@@ -23,7 +24,7 @@ const differentExtensionFiles = [
     name: "file.pdf",
   },
   {
-    name: "imagfefe.webp",
+    name: "image2.webp",
   },
 ];
 

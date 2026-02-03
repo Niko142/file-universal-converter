@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { calculateExactPercent, clampPercent } from "../calculate";
+import { calculateExactPercent, clampPercent } from "../progress.utils";
 
 describe("calculate utils", () => {
   describe("clampPercent", () => {

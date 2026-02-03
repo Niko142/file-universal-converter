@@ -1,4 +1,4 @@
-import { UNIT_SIZE } from "@/constants/file";
+import { UNIT_SIZE } from "@/constants/sizes";
 
 /**
  * Преобразование размер полученного файла в нормальный вид
@@ -18,3 +18,22 @@ export const formatFileSize = (bytes) => {
 
   return `${formattedValue} ${units[unitIndex]}`;
 };
+
+/**
+ * Функция для извлечения имени файла из заголовков ответа сервера
+ * @param {*} response - Ответ от сервера
+ * @returns Имя файла из заголовков ответа или null, если не найдено
+ */
+export function getFilenameFromResponse(response) {
+  const content = response.headers.get("Content-Disposition");
+
+  if (!content) return null;
+
+  const match =
+    content.match(/filename\s*=\s*"([^"]+)"/i) ||
+    content.match(/filename\s*=\s*([^;]+)/i);
+
+  if (!match) return null;
+
+  return match[1].trim();
+}

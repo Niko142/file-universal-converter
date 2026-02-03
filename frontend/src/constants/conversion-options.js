@@ -1,3 +1,4 @@
+// Типы конвертаций файлов, доступные в приложении
 export const CONVERSIONS_OPTIONS = {
   fonts: [
     { value: "ttf2woff", label: "TTF → WOFF" },

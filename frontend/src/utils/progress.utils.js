@@ -1,4 +1,4 @@
-import { UNIT_SIZE } from "@/constants/file";
+import { UNIT_SIZE } from "@/constants/sizes";
 
 /**
  * Ограничивает процент в диапазоне от 0 до 100
