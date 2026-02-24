@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from converter_router import router
+
+from app.api.conversion import router
 
 app = FastAPI()
 
@@ -14,6 +15,7 @@ app.add_middleware(
     expose_headers=["Content-Type", "Content-Disposition"]
 )
 
+# Логика API для конвертации
 app.include_router(router)
 
 @app.get("/")
