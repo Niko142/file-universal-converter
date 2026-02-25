@@ -48,31 +48,31 @@
 
 #### Backend
 
-1. Переходим в папку backend:
+1. Переходим в папку backend после того, как клонировали репозиторий:
 
    ```bash
    cd backend
    ```
 
-2. Создаем и активируем виртуальное окружение:
+2. Устанавливаем зависимости через `uv`:
 
    ```bash
-   python -m venv .venv
-
-   # Для Windows
-   .\.venv\Scripts\activate
+   uv sync
    ```
 
-3. Устанавливаем зависимости:
+   Если `uv` не установлен:
 
    ```bash
-   pip install -r requirements.txt
+   # для Windows
+   powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+   # macOS / Linux
+   curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
 
-4. Запускаем сервер:
+3. Запускаем сервер:
 
    ```bash
-   uvicorn main:app --reload
+   uv run uvicorn main:app --reload
    ```
 
 #### Frontend
@@ -105,7 +105,6 @@
 ## Основные возможности
 
 - **Конвертация шрифтов:**
-
   - TTF → WOFF
   - TTF → WOFF2
 
@@ -127,6 +126,8 @@
 
 - Python
 - FastAPI
+- uv - пакетный менеджер и средство запуска проекта
+- Ruff - форматирование, поиск ошибок
 - Fonttools - для конвертации шрифтов
 - Pillow - обработка изображений
 
@@ -145,13 +146,15 @@ FontImageConverter
 ├── README.md
 ├── backend
 │   ├── Dockerfile
-│   ├── converter_router.py
-│   ├── converters
-│   │   ├── font_converter.py
-│   │   ├── image_converter.py
-│   │   └── image_to_pdf.py
+│   ├── app
+│   │   ├── api
+│   │   ├── config
+│   │   ├── core
+│   │   ├── services
+│   │   └── utils
 │   ├── main.py
-│   └── requirements.txt
+│   ├── pyproject.toml
+│   └── uv.lock
 ├── docker-compose.yml
 └── frontend
     ├── Dockerfile
@@ -163,10 +166,9 @@ FontImageConverter
     ├── package.json
     ├── public
     │   ├── favicon.ico
-    │   ├── image.png
-    │   └── vite.svg
+    │   └── image.png
     ├── src
-    │   ├── api
+    │   ├── config
     │   ├── constants
     │   ├── features
     │   ├── main.js
