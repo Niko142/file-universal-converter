@@ -12,17 +12,18 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["Content-Type", "Content-Disposition"]
+    expose_headers=["Content-Type", "Content-Disposition"],
 )
 
 # Логика API для конвертации
 app.include_router(router)
 
+
 @app.get("/")
 def read_root():
     return {"message": "Backend успешно запущен"}
 
+
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
-    

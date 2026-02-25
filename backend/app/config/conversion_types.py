@@ -18,11 +18,11 @@ ALLOWED_CONVERSIONS: dict[str, tuple[str, str]] = {
 
 # MIME-типы для расширений файлов
 MEDIA_TYPES: dict[str, str] = {
-    "png":   "image/png",
-    "jpg":   "image/jpeg",
-    "jpeg":  "image/jpeg",
-    "webp":  "image/webp",
-    "pdf":   "application/pdf",
-    "woff":  "font/woff",
+    "png": "image/png",
+    "jpg": "image/jpeg",
+    "jpeg": "image/jpeg",
+    "webp": "image/webp",
+    "pdf": "application/pdf",
+    "woff": "font/woff",
     "woff2": "font/woff2",
 }

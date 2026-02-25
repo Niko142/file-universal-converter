@@ -1,6 +1,8 @@
-from fastapi import UploadFile
 import io
+
+from fastapi import UploadFile
 from PIL import Image
+
 
 def convert_to_pdf(file: UploadFile) -> tuple[bytes, str]:
     """Конвертация изображения в PDF"""
